@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 const text = readFileSync(process.argv[2], "utf8");
-const rows = text.split("\n");
+const rows = text.split(/\r?\n/);
 if (rows.length && rows[rows.length - 1] === "") rows.pop();
 const counts: number[] = [];
 for (const row of rows) {
